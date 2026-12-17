@@ -105,10 +105,12 @@
   nav.links{
     display:flex;
     align-items:center;
-    gap:30px;
+    gap:22px;
+    flex-wrap:nowrap;
   }
   nav.links a{
-    font-size:15px;
+    font-size:14.5px;
+    white-space:nowrap;
     font-weight:500;
     color:var(--chalk-dim);
     transition:color .15s ease;
@@ -131,6 +133,8 @@
     color:#FFFFFF;
   }
   .btn-primary:hover{ background:var(--clay-bright); transform:translateY(-1px); }
+  .btn-teal{ background:var(--lume); color:#FFFFFF; }
+  .btn-teal:hover{ background:var(--lume-deep); transform:translateY(-1px); }
   .btn-ghost{
     border-color:rgba(255,255,255,0.4);
     color:var(--ink);
@@ -493,7 +497,7 @@
       <a href="#coaches">Coaches</a>
     </nav>
     <div class="nav-cta" style="display:flex; align-items:center; gap:10px;">
-      <a href="https://portal.remotepitchinglab.com" class="btn btn-primary">Athlete Portal</a>
+      <a href="https://portal.remotepitchinglab.com" class="btn btn-teal">Athlete Portal</a>
       <a href="#contact" class="btn btn-primary">Contact Us</a>
       <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
     </div>
