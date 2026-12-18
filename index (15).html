@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Remote Pitching Lab - Pitching Instruction</title>
+<meta name="description" content="Remote pitching development for high school and college pitchers. Movement efficiency, workload management, arsenal development, and return-to-throw programs.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Remote Pitching Lab">
+<meta property="og:description" content="Remote pitching development for high school and college pitchers.">
+<meta property="og:image" content="https://remotepitchinglab.com/og-image.png">
+<meta property="og:url" content="https://remotepitchinglab.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Remote Pitching Lab">
+<meta name="twitter:description" content="Remote pitching development for high school and college pitchers.">
+<meta name="twitter:image" content="https://remotepitchinglab.com/og-image.png">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;600;700;800;900&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#FFFFFF;
+    --ink-2:#F4F5F5;
+    --panel:#F1F2F2;
+    --chalk:#13161A;
+    --chalk-dim:#4B5563;
+    --clay:#F5316F;
+    --clay-bright:#FF5C93;
+    --lume:#22D3C5;
+    --lume-deep:#0F766E;
+    --mist:#C7CCCB;
+    --steel:#CDD1D0;
+    --steel-line: rgba(34,211,197,0.18);
+    --maxw: 1120px;
+    --pad: clamp(20px, 5vw, 64px);
+  }
+
+  *,*::before,*::after{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; scroll-padding-top:84px; }
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--chalk);
+    font-family:'Work Sans', sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{ max-width:100%; display:block; }
+  a{ color:inherit; text-decoration:none; }
+  h1,h2,h3{
+    font-family:'Big Shoulders Display', sans-serif;
+    font-weight:800;
+    line-height:0.98;
+    margin:0;
+    letter-spacing:0.2px;
+  }
+  p{ margin:0; }
+  ul{ margin:0; padding:0; list-style:none; }
+  button{ font-family:inherit; cursor:pointer; }
+
+  :focus-visible{
+    outline:2px solid var(--lume);
+    outline-offset:3px;
+  }
+
+  .container{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:0 var(--pad);
+  }
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:#FFFFFF;
+    border-bottom:1px solid var(--steel);
+  }
+  .nav-wrap{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:16px var(--pad);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:24px;
+  }
+  .logo{
+    font-family:'Big Shoulders Display', sans-serif;
+    font-weight:800;
+    font-size:22px;
+    letter-spacing:0.02em;
+    white-space:nowrap;
+  }
+  .logo span{ color:var(--lume-deep); }
+  .logo-mark{
+    height:46px;
+    width:auto;
+    display:block;
+  }
+  nav.links{
+    display:flex;
+    align-items:center;
+    gap:22px;
+    flex-wrap:nowrap;
+  }
+  nav.links a{
+    font-size:14.5px;
+    white-space:nowrap;
+    font-weight:500;
+    color:var(--chalk-dim);
+    transition:color .15s ease;
+  }
+  nav.links a:hover{ color:var(--chalk); }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:11px 22px;
+    border-radius:3px;
+    font-weight:600;
+    font-size:14.5px;
+    border:1px solid transparent;
+    transition:transform .15s ease, background .15s ease, border-color .15s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{
+    background:var(--clay);
+    color:#FFFFFF;
+  }
+  .btn-primary:hover{ background:var(--clay-bright); transform:translateY(-1px); }
+  .btn-teal{ background:var(--lume); color:#FFFFFF; }
+  .btn-teal:hover{ background:var(--lume-deep); transform:translateY(-1px); }
+  .btn-ghost{
+    border-color:rgba(255,255,255,0.4);
+    color:var(--ink);
+  }
+  .btn-ghost:hover{ border-color:var(--lume); color:var(--lume); }
+
+  .nav-cta{ flex-shrink:0; }
+  nav.links a.menu-contact{ display:none; }
+  .menu-toggle{
+    display:none;
+    background:none; border:1px solid var(--steel); border-radius:3px;
+    color:var(--chalk); padding:8px 10px;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    min-height:640px;
+    padding:72px var(--pad);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    background:
+      radial-gradient(ellipse 900px 500px at 82% -10%, rgba(245,49,111,0.16), transparent 60%),
+      linear-gradient(100deg, rgba(11,11,12,0.93) 15%, rgba(11,11,12,0.65) 100%),
+      url('hero-action.jpg') center 22% / cover no-repeat;
+  }
+  .hero-inner{
+    max-width:var(--maxw);
+    margin:0 auto;
+    position:relative;
+    z-index:2;
+    text-align:center;
+  }
+  .hero h1{
+    font-size:clamp(40px, 6.5vw, 74px);
+    max-width:18ch;
+    margin:0 auto;
+    color:var(--ink);
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--lume);
+  }
+  .hero .sub{
+    margin:26px auto 0;
+    max-width:52ch;
+    font-size:19px;
+    color:var(--mist);
+  }
+  /* ---------- SECTION shared ---------- */
+  section{ padding:88px var(--pad); }
+  .section-head{
+    max-width:60ch;
+    margin-bottom:56px;
+  }
+  .section-head h2{
+    font-size:clamp(30px, 4vw, 44px);
+    color:var(--chalk);
+  }
+  .section-head p{
+    margin-top:16px;
+    color:var(--chalk-dim);
+    font-size:17px;
+    max-width:56ch;
+  }
+
+  /* ---------- FOCUS AREAS ---------- */
+  .focus{ background:var(--panel); }
+  .focus-grid{
+    max-width:var(--maxw);
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:0;
+  }
+  .focus-col{
+    padding:0 32px;
+    border-left:1px solid var(--steel);
+  }
+  .focus-col:first-child{ border-left:none; padding-left:0; }
+  .focus-col .icon{ margin-bottom:22px; }
+  .focus-col h3{
+    font-size:24px;
+    color:var(--chalk);
+    margin-bottom:14px;
+    font-weight:700;
+  }
+  .focus-col p{
+    color:var(--chalk-dim);
+    font-size:15.5px;
+  }
+
+  /* ---------- RETURN TO THROW ---------- */
+  .rtp{
+    background:
+      linear-gradient(180deg, rgba(245,49,111,0.07), transparent 40%),
+      var(--ink);
+    border-top:1px solid var(--steel);
+    border-bottom:1px solid var(--steel);
+  }
+  .rtp-note{
+    display:inline-block;
+    font-size:14px;
+    color:var(--chalk-dim);
+    border:1px solid var(--steel);
+    padding:8px 14px;
+    border-radius:3px;
+    margin-top:8px;
+  }
+  .phases{
+    max-width:var(--maxw);
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:28px;
+    position:relative;
+  }
+  .phases::before{
+    content:"";
+    position:absolute;
+    top:23px; left:0; right:0;
+    height:1px;
+    background:var(--steel);
+    z-index:0;
+  }
+  .phase{ position:relative; z-index:1; }
+  .phase .num{
+    width:46px; height:46px;
+    border-radius:50%;
+    background:var(--ink);
+    border:2px solid var(--clay);
+    color:var(--chalk);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Big Shoulders Display', sans-serif;
+    font-weight:800;
+    font-size:20px;
+    margin-bottom:20px;
+  }
+  .phase h3{
+    font-size:19px;
+    color:var(--chalk);
+    margin-bottom:10px;
+    font-weight:700;
+  }
+  .phase p{
+    font-size:14.5px;
+    color:var(--chalk-dim);
+  }
+
+  /* ---------- CASE STUDY ---------- */
+  .case{ background:var(--panel); }
+  .case-grid{
+    max-width:var(--maxw);
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:1.35fr 1fr;
+    gap:64px;
+    align-items:start;
+  }
+  .case-copy h2{
+    font-size:clamp(28px, 3.6vw, 40px);
+    margin-bottom:22px;
+  }
+  .case-copy p{
+    color:var(--chalk-dim);
+    font-size:17px;
+    margin-bottom:18px;
+  }
+  .case-copy p:last-child{ margin-bottom:0; }
+  .case-copy .name-tag{
+    font-size:14px;
+    letter-spacing:0.03em;
+    color:var(--lume-deep);
+    font-weight:600;
+    margin-bottom:14px;
+    display:block;
+  }
+  .stat-box{
+    background:var(--ink);
+    border:1px solid var(--steel);
+    border-radius:4px;
+    padding:30px;
+  }
+  .stat-box .stat{
+    padding:18px 0;
+    border-bottom:1px solid var(--steel);
+  }
+  .stat-box .stat:last-child{ border-bottom:none; padding-bottom:0; }
+  .stat-box .stat:first-child{ padding-top:0; }
+  .stat-box .stat .big{
+    font-family:'Big Shoulders Display', sans-serif;
+    font-weight:800;
+    font-size:30px;
+    color:var(--lume-deep);
+    line-height:1;
+  }
+  .stat-box .stat .label{
+    margin-top:8px;
+    font-size:13.5px;
+    color:var(--chalk-dim);
+  }
+
+  /* ---------- COACHES ---------- */
+  .coaches{ background:var(--ink); }
+  .coach-grid{
+    max-width:var(--maxw);
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:minmax(0,560px);
+    justify-content:center;
+    gap:32px;
+  }
+  .coach-card{
+    background:var(--chalk);
+    color:var(--ink);
+    border-radius:6px;
+    overflow:hidden;
+  }
+  .coach-photo{
+    width:100%;
+    aspect-ratio:1/1;
+    object-fit:cover;
+    display:block;
+  }
+  .coach-body{
+    padding:28px 32px 34px;
+  }
+  .coach-card h3{
+    font-size:24px;
+    font-weight:800;
+    color:var(--ink);
+  }
+  .coach-card .role{
+    font-size:14px;
+    font-weight:600;
+    color:var(--clay);
+    margin-top:4px;
+    margin-bottom:18px;
+    display:block;
+  }
+  .coach-card p{
+    font-size:15px;
+    color:var(--mist);
+  }
+
+  /* ---------- CONTACT ---------- */
+  .contact{ background:var(--panel); }
+  .contact-form{
+    max-width:760px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+  }
+  .form-field{ display:flex; flex-direction:column; gap:6px; }
+  .form-field.full{ grid-column:1 / -1; }
+  .form-field label{
+    font-size:13.5px;
+    font-weight:600;
+    color:var(--chalk-dim);
+  }
+  .form-field input,
+  .form-field select,
+  .form-field textarea{
+    font-family:'Work Sans', sans-serif;
+    font-size:15px;
+    padding:11px 14px;
+    border:1px solid var(--steel);
+    border-radius:3px;
+    background:var(--ink);
+    color:var(--chalk);
+  }
+  .form-field textarea{ resize:vertical; min-height:110px; }
+  .contact-form .btn{
+    grid-column:1 / -1;
+    justify-self:start;
+    border:none;
+  }
+  .form-note{
+    grid-column:1 / -1;
+    font-size:14.5px;
+    color:var(--chalk-dim);
+    margin:0;
+  }
+  .form-note.is-error{ color:var(--clay); }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding:44px var(--pad) 56px;
+    border-top:1px solid var(--steel);
+  }
+  .footer-inner{
+    max-width:var(--maxw);
+    margin:0 auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:16px;
+  }
+  .footer-inner .logo{ font-size:18px; }
+  .socials{ display:flex; gap:22px; }
+  .socials a{ font-size:14px; color:var(--chalk-dim); }
+  .socials a:hover{ color:var(--lume-deep); }
+  footer .fine{
+    margin-top:26px;
+    font-size:12.5px;
+    color:var(--chalk-dim);
+    max-width:var(--maxw);
+    margin-left:auto; margin-right:auto;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:900px){
+    .focus-grid{ grid-template-columns:1fr; gap:40px; }
+    .focus-col{ border-left:none; border-top:1px solid var(--steel); padding:32px 0 0; }
+    .focus-col:first-child{ border-top:none; padding-top:0; }
+    .phases{ grid-template-columns:1fr; gap:36px; }
+    .phases::before{ display:none; }
+    .case-grid{ grid-template-columns:1fr; gap:40px; }
+    .coach-grid{ grid-template-columns:1fr; }
+    .contact-form{ grid-template-columns:1fr; }
+  }
+  @media (max-width:980px){
+    nav.links{ display:none; }
+    .menu-toggle{ display:inline-flex; }
+    body.menu-open nav.links{
+      display:flex;
+      position:absolute;
+      top:100%; left:0; right:0;
+      background:var(--ink-2);
+      border-bottom:1px solid var(--steel);
+      flex-direction:column;
+      align-items:flex-start;
+      gap:0;
+      padding:8px 0;
+    }
+    body.menu-open nav.links a{
+      width:100%;
+      padding:14px var(--pad);
+      border-bottom:1px solid var(--steel);
+    }
+  }
+  @media (max-width:760px){
+    .hero{ min-height:480px; }
+  }
+  @media (max-width:600px){
+    .nav-wrap{ gap:12px; padding-top:12px; padding-bottom:12px; }
+    .logo-mark{ height:34px; }
+    .nav-cta .btn-primary{ display:none; }
+    .nav-cta .btn-teal{ padding:9px 14px; font-size:13.5px; }
+    body.menu-open nav.links a.menu-contact{ display:block; }
+  }
+  @media (max-width:380px){
+    .logo-mark{ height:28px; }
+    .nav-cta .btn-teal{ padding:8px 10px; font-size:12.5px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <a href="#" aria-label="Remote Pitching Lab, back to top"><img class="logo-mark" src="logo.png" alt="Remote Pitching Lab"></a>
+    <nav class="links">
+      <a href="#focus-areas">Focus Areas</a>
+      <a href="#return-to-throw">Return to Throw</a>
+      <a href="#case-study">Case Study</a>
+      <a href="#coaches">Coaches</a>
+      <a href="#contact" class="menu-contact">Contact Us</a>
+    </nav>
+    <div class="nav-cta" style="display:flex; align-items:center; gap:10px;">
+      <a href="https://portal.remotepitchinglab.com" class="btn btn-teal">Athlete Portal</a>
+      <a href="#contact" class="btn btn-primary">Contact Us</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-inner">
+    <h1>Modern Tools for Your <em>Development</em>.</h1>
+    <p class="sub">Objective plans for pitchers who want to push past internal cues and find external results.</p>
+  </div>
+</section>
+
+<!-- ============ FOCUS AREAS ============ -->
+<section class="focus" id="focus-areas">
+  <div class="section-head" style="max-width:var(--maxw); margin-left:auto; margin-right:auto;">
+    <h2>Our 3 Pillars</h2>
+    <p>All our pitchers are led through unique programs to move more efficiently, track throwing workload, and optimize their pitch arsenals. This is done by assessing each athlete and understanding their physical constraints, throwing capacity, and how their pitches have performed in games.</p>
+  </div>
+
+  <div class="focus-grid">
+    <div class="focus-col">
+      <div class="icon">
+        <svg width="46" height="46" viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6 38 C 14 30, 18 20, 24 16 S 36 10, 40 6" stroke="var(--lume)" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="6" cy="38" r="3.4" fill="var(--lume)"/>
+          <circle cx="24" cy="16" r="3.4" fill="var(--lume)"/>
+          <circle cx="40" cy="6" r="3.4" fill="var(--lume)"/>
+        </svg>
+      </div>
+      <h3>Movement Efficiency</h3>
+      <p>Every human has a set of physical constraints that govern their movement. Understanding these constraints and how they integrate with each other allows us to find the optimal path for producing and expressing force.</p>
+    </div>
+
+    <div class="focus-col">
+      <div class="icon">
+        <svg width="46" height="46" viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6 40 V 20 M16 40 V 12 M26 40 V 24 M36 40 V 6" stroke="var(--lume)" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3>Workload Management</h3>
+      <p>90% of "arm-care" is achieved through properly managing the intensity and volume of your throwing on the proper days. Building our pitchers up to a useful workload level gives us a strong foundation to operate at and gives us the best odds at preventing injury.</p>
+    </div>
+
+    <div class="focus-col">
+      <div class="icon">
+        <svg width="46" height="46" viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="23" cy="23" r="4" fill="var(--lume)"/>
+          <path d="M23 23 C 30 18, 36 16, 40 10" stroke="var(--lume)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M23 23 C 30 26, 34 32, 34 40" stroke="var(--lume)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M23 23 C 15 24, 9 30, 6 36" stroke="var(--lume)" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3>Arsenal Development</h3>
+      <p>Modern pitching has become much more effective by understanding what pitch shapes perform to certain hitters. Everyone has unique abilities with ball-flight that we can transfer into meaningful shapes and use to build out an effective arsenal.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RETURN TO THROW ============ -->
+<section class="rtp" id="return-to-throw">
+  <div class="section-head" style="max-width:var(--maxw); margin-left:auto; margin-right:auto;">
+    <h2>Return to Throw Program</h2>
+    <p>Our experience in the pro and private rehab spaces has given us access to resources and plans that actually work. We're not here to just get you back to "pain-free," but performing at a higher level than before.</p>
+    <span class="rtp-note">All programs use Pulse throwing sensors and radar guns to track workload.</span>
+  </div>
+
+  <div class="phases">
+    <div class="phase">
+      <div class="num">1</div>
+      <h3>Foundation &amp; Clearance</h3>
+      <p>Arm care rebuilt from the ground up, aligned with your provider's clearance to begin throwing.</p>
+    </div>
+    <div class="phase">
+      <div class="num">2</div>
+      <h3>Reintroducing Throws</h3>
+      <p>A structured catch-play progression based on workload and velocity.</p>
+    </div>
+    <div class="phase">
+      <div class="num">3</div>
+      <h3>Mound Progression</h3>
+      <p>Bullpens that you feel ready for and changes to clean up past deficiencies. We want you to return better than you left.</p>
+    </div>
+    <div class="phase">
+      <div class="num">4</div>
+      <h3>Return to Competition</h3>
+      <p>At this stage, we want you to be a brand-new pitcher physically, with a fully built-out arsenal.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CASE STUDY ============ -->
+<section class="case" id="case-study">
+  <div class="case-grid">
+    <div class="case-copy">
+      <span class="name-tag">Case Study</span>
+      <h2>Dawson's Transformation</h2>
+      <p>My 5-year college career was riddled with underperformance, injuries, and a lot of heartbreak watching my teammates move on to the next level. I was the guy who worked too hard at the wrong things. This eventually led to my retirement from playing and a journey to become the coach I never had. I started by using myself as an experiment as I learned how to objectively coach pitchers through their strengths and weaknesses.</p>
+      <p>I started by conducting a physical assessment on my structure to figure out who I was anatomically. Then, I targeted deficiencies in my delivery on the mound through this lens and utilized constraints to help me move more efficiently. This progressed into a throwing routine every day coupled with a workload progression. Once I was built up to an appropriate foundation, I started to analyze my pitch arsenal and build out a meaningful package to manage both righties and lefties. Four new pitches were added, giving me a total of 6 shapes (4-seam, sinker, gyro, change-up, sweeper, and curveball) to use in game for whatever situation arose.</p>
+      <p>All this work led to me throwing bullpens at 92-95 T96, when I used to operate in-game at 89-92 T94 rarely. This led to me signing with the Chicago Cubs on a minor league deal in the spring of 2025. Since then, I have been able to transform myself into a completely different pitcher and revive my career in ways that I never knew were possible. I believed my career was truly over and shifted my focus into becoming the very coach I was searching for but never had.</p>
+      <p>My goal now is to provide others with this same framework that I used for myself. Numbers don't lie and the only way to progress on the mound is through objective data and objectives. Don't leave your career in the hands of coaches who are guessing and not using modern tools to get you better.</p>
+    </div>
+    <div class="stat-box">
+      <div class="stat">
+        <div class="big">90.7 → <span style="color:var(--clay);">92.5</span></div>
+        <div class="label">Avg FB Velo in College vs. Pro-Ball Avg FB Velo</div>
+      </div>
+      <div class="stat">
+        <div class="big">Added 4 New Pitches</div>
+        <div class="label">Sinker, Gyro Slider, Sweeper, and Kick-Changeup.</div>
+      </div>
+      <div class="stat">
+        <div class="big">Retired → <span style="color:var(--clay);">Chicago Cubs</span></div>
+        <div class="label">Five mediocre college seasons, a year away from the game, then signed.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COACHES ============ -->
+<section class="coaches" id="coaches">
+  <div class="section-head" style="max-width:var(--maxw); margin-left:auto; margin-right:auto;">
+    <h2>Meet Your Coach</h2>
+    <p>One coach, one process — Making you better.</p>
+  </div>
+
+  <div class="coach-grid">
+    <div class="coach-card">
+      <img class="coach-photo" src="dawson.jpg" alt="Dawson Netz">
+      <div class="coach-body">
+        <h3>Dawson Netz</h3>
+        <span class="role">Founder &amp; Pitching Coach</span>
+        <p>Former Pitching Analyst and player at the University of Arizona. Current AA pitcher in the Chicago Cubs Organization.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact">
+  <div class="section-head" style="max-width:640px; margin-left:auto; margin-right:auto; text-align:center;">
+    <h2>Get in touch.</h2>
+    <p style="margin-left:auto; margin-right:auto;">Tell us a bit about the player and what you're looking for, and we'll follow up directly.</p>
+  </div>
+
+  <form class="contact-form" id="contact-form" action="https://formspree.io/f/myeznber" method="POST">
+    <input type="hidden" name="_subject" value="New Remote Pitching Lab inquiry">
+
+    <div class="form-field">
+      <label for="cf-name">Name</label>
+      <input type="text" id="cf-name" name="Name" required>
+    </div>
+
+    <div class="form-field">
+      <label for="cf-email">Email</label>
+      <input type="email" id="cf-email" name="Email" required>
+    </div>
+
+    <div class="form-field">
+      <label for="cf-phone">Phone Number</label>
+      <input type="tel" id="cf-phone" name="Phone">
+    </div>
+
+    <div class="form-field">
+      <label for="cf-age">Age</label>
+      <input type="number" id="cf-age" name="Age" min="1" max="99">
+    </div>
+
+    <div class="form-field">
+      <label for="cf-level">Level of Play</label>
+      <select id="cf-level" name="Level of Play" required>
+        <option value="" disabled selected>Select one</option>
+        <option>Youth</option>
+        <option>High School</option>
+        <option>College</option>
+        <option>Professional</option>
+      </select>
+    </div>
+
+    <div class="form-field">
+      <label for="cf-source">How did you hear about us?</label>
+      <select id="cf-source" name="How did you hear about us">
+        <option value="" disabled selected>Select one</option>
+        <option>Instagram</option>
+        <option>TikTok</option>
+        <option>Twitter / X</option>
+        <option>Google Search</option>
+        <option>Referral from a friend or coach</option>
+        <option>Other</option>
+      </select>
+    </div>
+
+    <div class="form-field full">
+      <label for="cf-timeline">Timeline</label>
+      <input type="text" id="cf-timeline" name="Timeline" placeholder="e.g. this offseason, before next spring...">
+    </div>
+
+    <div class="form-field full">
+      <label for="cf-goals">Goals</label>
+      <textarea id="cf-goals" name="Goals" placeholder="What are you hoping to work on or achieve?"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Send Message</button>
+    <p class="form-note" id="contact-status"></p>
+  </form>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="logo"><span style="color:var(--lume-deep);">Remote</span> <span style="color:var(--clay);">Pitching</span> Lab</div>
+    <div class="socials">
+      <a href="#" aria-label="Instagram">Instagram</a>
+      <a href="#" aria-label="TikTok">TikTok</a>
+      <a href="#" aria-label="Twitter">Twitter</a>
+    </div>
+  </div>
+  <p class="fine">© <span id="year"></span> Remote Pitching Lab. Remote Coaching for Youth to Pro Pitchers.</p>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const toggle = document.getElementById('menuToggle');
+  toggle.addEventListener('click', () => {
+    const open = document.body.classList.toggle('menu-open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  document.querySelectorAll('nav.links a').forEach(link => {
+    link.addEventListener('click', () => {
+      document.body.classList.remove('menu-open');
+      toggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  const contactForm = document.getElementById('contact-form');
+  const contactStatus = document.getElementById('contact-status');
+  if (contactForm) {
+    contactForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (contactForm.action.includes('YOUR_FORM_ID')) {
+        contactStatus.textContent = 'Form is not connected yet — add your Formspree form ID.';
+        contactStatus.classList.add('is-error');
+        return;
+      }
+      contactStatus.classList.remove('is-error');
+      contactStatus.textContent = 'Sending...';
+      const data = new FormData(contactForm);
+      fetch(contactForm.action, {
+        method: 'POST',
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      }).then(response => {
+        if (response.ok) {
+          contactStatus.textContent = "Thanks — we've got it and will be in touch soon.";
+          contactForm.reset();
+        } else {
+          response.json().then(resData => {
+            const msg = (resData.errors || []).map(err => err.message).join(', ');
+            contactStatus.textContent = msg || 'Something went wrong — please email us directly instead.';
+            contactStatus.classList.add('is-error');
+          }).catch(() => {
+            contactStatus.textContent = 'Something went wrong — please email us directly instead.';
+            contactStatus.classList.add('is-error');
+          });
+        }
+      }).catch(() => {
+        contactStatus.textContent = 'Something went wrong — please email us directly instead.';
+        contactStatus.classList.add('is-error');
+      });
+    });
+  }
+</script>
+
+</body>
+</html>
