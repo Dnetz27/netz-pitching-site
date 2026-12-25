@@ -81,9 +81,9 @@
     border-bottom:1px solid var(--steel);
   }
   .nav-wrap{
-    max-width:var(--maxw);
+    max-width:1600px;
     margin:0 auto;
-    padding:26px var(--pad);
+    padding:26px clamp(24px, 4vw, 72px);
     display:flex;
     align-items:center;
     justify-content:space-between;
@@ -105,7 +105,7 @@
   nav.links{
     display:flex;
     align-items:center;
-    gap:36px;
+    gap:52px;
     flex-wrap:nowrap;
   }
   nav.links a{
