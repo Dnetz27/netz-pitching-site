@@ -98,14 +98,17 @@
   }
   .logo span{ color:var(--lume-deep); }
   .logo-mark{
-    height:64px;
+    height:clamp(34px, 6vw, 64px);
     width:auto;
+    max-width:none;
+    object-fit:contain;
+    flex:none;
     display:block;
   }
   nav.links{
     display:flex;
     align-items:center;
-    gap:52px;
+    gap:clamp(18px, 3.5vw, 52px);
     flex-wrap:nowrap;
   }
   nav.links a{
